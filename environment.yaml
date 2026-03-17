@@ -1,0 +1,26 @@
+name: genome-diffusion
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pytorch>=2.1.0
+  - torchvision
+  - torchaudio
+  - numpy>=1.24.0
+  - scipy>=1.11.0
+  - biopython>=1.82
+  - pyyaml>=6.0
+  - tqdm>=4.65.0
+  - einops>=0.7.0
+  - pip
+  - pip:
+    - wandb>=0.16.0
+    - tensorboard>=2.14.0
+    - pytest>=7.4.0
+    - pytest-cov>=4.1.0
+    - ruff>=0.1.0
+    - matplotlib>=3.8.0
+    - seaborn>=0.13.0
+    - ipykernel>=6.25.0

@@ -1,0 +1,41 @@
+# Genome Diffusion - Default Configuration
+
+data:
+  seq_len: 512
+  stride: 256
+  min_seq_quality: 0.95  # max fraction of non-ATGC allowed
+  batch_size: 64
+  num_workers: 4
+  augment_rc: true  # reverse complement augmentation
+
+model:
+  d_model: 256
+  n_heads: 8
+  n_layers: 12
+  d_ff: 1024
+  dropout: 0.1
+  vocab_size: 6  # A, T, G, C, N, PAD
+  max_seq_len: 1024
+
+diffusion:
+  timesteps: 1000
+  schedule: cosine  # linear, cosine
+  schedule_s: 0.008  # cosine schedule offset
+
+training:
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 2000
+  max_steps: 100000
+  grad_clip: 1.0
+  ema_decay: 0.9999
+  log_every: 100
+  eval_every: 1000
+  save_every: 5000
+  mixed_precision: true
+
+sampling:
+  steps: 1000
+  temperature: 0.8
+  top_k: 0  # 0 = disabled
+  top_p: 0.0  # 0 = disabled
